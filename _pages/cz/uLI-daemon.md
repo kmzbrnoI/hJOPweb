@@ -6,31 +6,28 @@ order: 31
 lang: cz
 ---
 
-uLI-daemon je démon umožňující funkci [uLI-master](/uLI-master).
+uLI-daemon je PC aplikace umožňující používat [uLI-master](/uLI-master).
 
 {% include figure.html url="/assets/img/uLI-daemon.png" caption="uLI-daemon" %}
 
-uLI-daemon se spouští se startem prvního panelu na dispečerském počítači
+uLI-daemon se spouští se startem prvního hJOPpanelu na počítači výpravčího
 a připojuje se ke třem rozhraním:
 
  1. K [uLI-master](/uLI-master).
  2. K lokálním [hJOPpanelům](/hJOPpanel).
  3. K [hJOPserveru](/hJOPserver).
 
-Démon je okenní aplikace, která zobrazuje aktuální stav tzv. *slotů*. Pro provoz
-skrze uLI-daemon a uLI-master se předpokládá, že ovladače ve stanici budou mít
-nastavené adresy 1-n podle počtu ovladačů. Např. 3 ovladače tedy budou mít
-postupně adresy: 1, 2 a 3. Toto jsou ony *sloty*.
+uLI-daemon je okenní aplikace, která zobrazuje aktuální stav tzv. *slotů*. Pro provoz
+pomocí uLI-daemon a uLI-master je potřeba, aby ovladače ve stanici měly
+nastavené adresy 1-n (od nejnižší podle počtu ovladačů). Např. 3 ovladače tedy budou mít
+navolené adresy lokomotiv: 1, 2 a 3. Toto jsou ony *sloty*. Pozor: navolené adresy vozidel
+nijak nesouvisí s adresami ovladačů na XpressNET sběrnici, ty mohou být libovolné.
 
-uLI-daemon následně umožňuje každému slotu přiřadit konkrétní lokomotivu
-z reliéfu. Umožňuje také řízení více lokomotiv skrze jeden slot -- tzv.
-multitrakci.
+uLI-daemon umožňuje každému slotu přiřadit konkrétní vozidlo
+z hJOPpanelu. Umožňuje také řízení více vozidel skrze jeden slot -- multitrakci.
 
-Do slotu lze lokomotivu předat pár kliky přímo z panelu. Uvolnit lokomotivu ze
-slotu lze buď přímo z ovladače nebo z okna programu.
-
-Viz [projekt na githubu](https://github.com/kmzbrnoI/uLI-daemon), kde jsou
-k dispozici zdrojové kódy, binární soubory a dokumentace.
+Do slotu lze vozidlo předat pár kliky přímo z panelu. Uvolnit vozidlo ze
+slotu lze buď přímo z ovladače (Shift+STOP na multiMAUS) nebo z okna uLI-daemon.
 
 <a class="btn" href="https://github.com/kmzbrnoI/uLI-daemon/releases">Stáhnout</a>
 <a class="btn" href="https://github.com/kmzbrnoI/uLI-daemon">Zdrojové kódy</a>

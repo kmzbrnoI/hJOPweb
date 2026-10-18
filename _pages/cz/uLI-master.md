@@ -6,49 +6,70 @@ order: 30
 lang: cz
 ---
 
-uLI-master je krabička rozměru 7×5 cm, která umožňuje připojení ovladačů
-(testováno na Roco Multimaus) přímo k obslužnému pracovišti dispečera.
+uLI-master je zařízení o rozměru 7×5 cm, které umožňuje připojení ovladačů
+přímo k obslužnému počítači výpravčího.
 
-{% include figure.html url="/assets/img/uLI-master-out.jpg" caption="Ukázka připojení Roco Multimaus k uLI-master"
+{% include figure.html url="/assets/img/uLI-master-out.jpg" caption="Ukázka připojení Roco multiMAUS k uLI-master."
    img-style="max-width: 480px;" %}
 
-Na úvod: v našem klubu řídíme hnací vozidla v režimu výpravčích: vlak, který
-mi přijede do stanice, vyřídím a pošlu dál. V režimu strojvedoucích -- jako
-například na setkáních -- jezdíme jen velmi zřídka.
+## Motivace
+
+V KMŽ Brno I řídíme hnací vozidla často v režimu výpravčích: u vlaku, který
+přijede do stanice, posun často provádí výpravčí stanice, ne dedikovaný strojvedoucí.
 
 Ačkoliv hJOP plně podporuje ovladače připojené přímo k centrále a XpressNETu,
 v našem klubu jsme zjistili, že nám toto řešení nevyhovuje. Zejména z toho
-důvodu, že strojvedoucímu nikdo nezabrání řízení hnacích vozidel v cizí stanici.
-Co hůř -- on si toho ani nemusí všimnou. Prostě listuje v knihovně, omylem drbne
-to kolečka řídícího jízdní stupeň a lokomotiva se rozjede.
+důvodu, že strojvedoucímu nic nebrání (omylem) řídit vozidla v cizí stanici.
+Stačí navolit špatnou adresu na ovladači...
 
-Proto jsme se rozhodli ke každému dispečerskému počítači, na kterém běží hJOPpanel,
+Proto jsme se rozhodli ke každému počítači výpravčího, na kterém běží hJOPpanel,
 připojit emulátor DCC centrály, který poskytuje rozhraní XpressNET a ke kterému
-se budou připojovat ovladače pouze v této stanici. Přesně toto dělá krabička
-*uLI-master*. Obsahuje USB konektor pro připojení k počítači, napájecí konektor
-pro vstup 12 V pro napájení ovladačů a 2 XpressNET konektory pro připojení
-ovladačů. Ovladačů však lze připojit až 6 (limitace uLI-daemon).
+se budou připojovat ovladače pouze v této stanici. *uLI-master* je onen emulátor centrály.
 
-Každá stanice má tedy svůj vlastní XpressNET.
+Každá stanice má svoji vlastní XpressNET sběrnici.
 
-Krabička komunikuje s programem zvaným [uLI-daemon](/uLI-daemon), který běží
-na dispečerském počítači. Ten se připojuje ke krabičce, k hJOPserveru, přes
-který poveluje jízdu, a k lokálním panelům, které předávají lokomotivy do
-ručního řízení. Propojení přes hJOPserver umožňuje kontrolovat, zda má
-strojvedoucí oprávnění na řízení hnacího vozidla.
+## Rozhraní
+
+uLI-master obsahuje:
+
+1. USB konektor pro připojení k počítači,
+2. napájecí konektor pro vstup 12 V pro napájení ovladačů,
+3. dva XpressNET konektory pro připojení až šesti ovladačů.
+
+## Princip funkce
+
+uLI-master komunikuje se SW [uLI-daemon](/uLI-daemon), který běží
+na PC výpravčího. uLI-daemon se připojuje
+
+1. k uLI-master,
+2. k hJOPserveru, přes který poveluje jízdu,
+3. k lokálním hJOPpanelům, z kterých se předávají vozidla do ručního řízení.
+
+Ovládaní přes hJOPserver umožňuje kontrolovat, zda má strojvedoucí oprávnění k řízení vozidla.
+
+Každý ovladač musí mít navolen adresu 1, 2, 3, 4, 5 nebo 6.
+
+<a class="btn" href="uLI-daemon">Stránka aplikace uLI-daemon</a>
+
+## Komponenty
 
 {% include figure.html url="/assets/img/uLI-master-board.jpg" caption="Deska plošných spojů uLI." %}
 
-Krabička v sobě obsahuje DPS vlastního návrhu, za návrh schématu bych rád
-poděkoval Michalu Petrilakovi. Středobodem krabičky je procesor PIC18F14K50.
-USB část a XpressNETí část jsou galvanicky oddělené.
+uLI-master se skládá z krabičky a DPS vlastního návrhu, za návrh původního schématu bych rád
+poděkoval Michalu Petrilakovi. Středobodem krabičky je procesor PIC18F14K50 s integrovaným USB rozhraním.
+USB část a XpressNET část jsou galvanicky oddělené.
 
-Celé zařízení je vyvíjeno jako opensource, resp. openhardware, takže si jej
-může kdokoliv vyrobit, či nahlásit připomínky. K FW je také vyčerpávající
-dokumentace na Githubu, která by měla popisovat úplně všechno včetně
-komunikačního protokolu.
+uLI-master je vyvíjen jako opensource a openhardware.
 
- * [Výkres DPS](https://github.com/kmzbrnoI/uLI-pcb).
- * [Firmware včetně zdrojových kódů](https://github.com/kmzbrnoI/uLI-master-fw).
+* [DPS](https://github.com/kmzbrnoI/uLI-pcb).
+* [Firmware repozitář](https://github.com/kmzbrnoI/uLI-master-fw).
+* [Firmware hex soubory ke stažení](https://github.com/kmzbrnoI/uLI-master-fw/releases).
+* [Specifikace komunikačního protokolu s PC](https://github.com/kmzbrnoI/uLI-master-fw/blob/master/cdc-protocol.md).
 
-{% include figure.html url="/assets/img/uLI-board-eagle.png" caption="Výkres desky plošných spojů uLI." %}
+## Podporované ovladače
+
+uLI-master byl úspěšně testován s následujícími ovladači.
+
+1. Roco multiMAUS
+2. Lenz LH100
+
